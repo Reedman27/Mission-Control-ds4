@@ -1,5 +1,7 @@
 # MissionControl-DS4
 
+> **If you are reading this on Forgejo, you cannot commit or do anything here, as these repositories are mirrors. Go to [https://github.com/Reedman27/Mission-Control-ds4](https://github.com/Reedman27/Mission-Control-ds4) instead.**
+
 **Custom lightbar colours, full button remapping and live config reload for Dualshock 4 controllers on a hacked Switch.**
 
 A fork of [ndeadly/MissionControl](https://github.com/ndeadly/MissionControl), the Atmosphere sysmodule that lets
