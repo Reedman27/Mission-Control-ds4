@@ -85,7 +85,9 @@ namespace ams::mitm {
         constinit std::atomic<u32> g_config_generation = 0;
 
         // Only ever touched from the main thread (LoadConfiguration and PollConfigurationReload)
-        constexpr size_t MaxConfigFileSize = 8_KB;
+        // The shipped config.ini is ~4 KiB of comments and the setup app can add ~4 KiB of bindings on top, so leave plenty of
+        // headroom: anything past this size is ignored (whole lines only), which would silently drop e.g. the [bluetooth] section.
+        constexpr size_t MaxConfigFileSize = 16_KB;
         constinit char g_file_buffer[MaxConfigFileSize + 1] = {};
         constinit u32 g_applied_hash = 0;
 
