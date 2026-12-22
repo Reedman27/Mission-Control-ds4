@@ -22,8 +22,6 @@ namespace ams::controller {
 
     namespace {
 
-        constexpr u8 TriggerMax = UINT8_MAX;
-
         constexpr u16 TouchpadWidth = 1920;
         constexpr u16 TouchpadHeight = 942;
 
@@ -232,8 +230,8 @@ namespace ams::controller {
         button_state.Clear(SwitchButtons(RemappableButtons));
         button_state.Set(MapDualshock4Buttons(
             src->input0x01.buttons,
-            src->input0x01.left_trigger  > (m_trigger_threshold * TriggerMax),
-            src->input0x01.right_trigger > (m_trigger_threshold * TriggerMax),
+            AnalogTrigger(src->input0x01.left_trigger).GetNormalizedValue() > m_trigger_threshold,
+            AnalogTrigger(src->input0x01.right_trigger).GetNormalizedValue() > m_trigger_threshold,
             TouchpadZones{}
         ));
         m_buttons = button_state;
@@ -282,8 +280,8 @@ namespace ams::controller {
         button_state.Clear(SwitchButtons(RemappableButtons));
         button_state.Set(MapDualshock4Buttons(
             src->input0x11.buttons,
-            src->input0x11.left_trigger  > (m_trigger_threshold * TriggerMax),
-            src->input0x11.right_trigger > (m_trigger_threshold * TriggerMax),
+            AnalogTrigger(src->input0x11.left_trigger).GetNormalizedValue() > m_trigger_threshold,
+            AnalogTrigger(src->input0x11.right_trigger).GetNormalizedValue() > m_trigger_threshold,
             touch
         ));
         m_buttons = button_state;

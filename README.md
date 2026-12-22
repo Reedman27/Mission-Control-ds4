@@ -64,16 +64,21 @@ colour slider moves the real lightbar. `+` saves, `-` switches page, `B` quits. 
 
 There are no prebuilt releases yet, so build from source (the steps are in [FORK.md](FORK.md)):
 
-1. Build the sysmodule. Back up `atmosphere/contents/010000000000bd00/` on your SD card, copy the new `mc_mitm.nsp`
-   over `exefs.nsp` in that folder, and reboot.
+**Firmware:** up to 23.6.0. Update Atmosphère first: 23.6.0 needs **1.12.3 or newer**, and an older one can crash or freeze
+the console while booting.
+
+1. Build the sysmodule package. Back up `atmosphere/contents/010000000000bd00/` and `atmosphere/exefs_patches/` on your SD
+   card, extract the new zip from `dist/` to the root of the card, letting the folders merge, and reboot. Don't copy only
+   `exefs.nsp`: the Bluetooth patches in `exefs_patches/` belong to it and change with new firmware.
 2. Build the app and copy `ds4color.nro` to `/switch/ds4color/` on the SD card.
 3. Connect a Dualshock 4, launch *DS4 Controller Setup* from the Homebrew Menu and change a colour.
 
-If the console misbehaves after step 1, put the backed-up `exefs.nsp` back.
+If the console misbehaves after step 1, put the backed-up folders back.
 
 ## Status
 
 The sysmodule and the app both compile, and the patched sysmodule boots and works with a Dualshock 4 on real hardware.
+That hardware test was done before the update for firmware 23.5.0 and 23.6.0, which has only been compiled so far.
 Live colour and binding changes from the app are still being tested, and one unexplained input-delay hiccup has been
 reported. Treat it as experimental.
 
@@ -83,8 +88,8 @@ reported. Treat it as experimental.
   support this fork builds on is theirs. This fork is not affiliated with or endorsed by upstream, so please report
   problems with the DS4 additions here, not to the upstream project. Upstream's own README is kept as
   [`README.upstream.md`](README.upstream.md).
-- This fork is based on upstream commit `71bbe2d` ("Update for 23.0.0"). Every change since then is in this repository's
-  git history, starting from that commit.
+- This fork started from upstream commit `71bbe2d` ("Update for 23.0.0") and includes upstream up to `ae377e6` ("Add support
+  for firmware 23.6.0", v0.16.2). Every change is in this repository's git history.
 - Licensed under the **GNU General Public License, version 2 only**, the same as MissionControl. See
   [LICENSE](LICENSE). Upstream's copyright notices are kept in the source files. The new app files carry their own
   `GPL-2.0-only` header. There is no warranty.

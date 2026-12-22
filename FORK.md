@@ -1,7 +1,8 @@
 # About this fork
 
 Fork of [ndeadly/MissionControl](https://github.com/ndeadly/MissionControl) with extra Dualshock 4 features.
-Branch `ds4-lightbar-remap-livereload`, based on upstream commit `71bbe2d` ("Update for 23.0.0").
+Branch `ds4-lightbar-remap-livereload`, started from upstream commit `71bbe2d` ("Update for 23.0.0") and merged
+with upstream up to `ae377e6` ("Add support for firmware 23.6.0", v0.16.2).
 Licensed GPL-2.0-only like upstream (see `LICENSE`). Read [AI_NOTICE.md](AI_NOTICE.md) first.
 
 ## What it adds
@@ -24,12 +25,12 @@ git clone --recurse-submodules <this fork>
 cd MissionControl
 git checkout ds4-lightbar-remap-livereload
 podman run --rm -v "$PWD":/src:Z -w /src docker.io/devkitpro/devkita64 \
-  sh -c "make -C lib/libnx -j8 install && make -j8"
+  sh -c "make -C lib/libnx -j4 install && make -j4 dist"
 ```
 
 The stock devkitpro container's libnx is too old for the pinned Atmosphere-libs, hence the libnx install from the
-submodule. Output: `mc_mitm/out/nintendo_nx_arm64_armv8a/release/mc_mitm.nsp`. Back up
-`atmosphere/contents/010000000000bd00/`, copy the `.nsp` over `exefs.nsp` there, and reboot.
+submodule. Output: `dist/MissionControl-<version>.zip`. Back up `atmosphere/contents/010000000000bd00/` and
+`atmosphere/exefs_patches/`, extract the zip to the root of the SD card, and reboot.
 
 App: `cd ds4color-setup && podman run --rm -v "$PWD":/src:Z -w /src docker.io/devkitpro/devkita64 make`, then copy
 `ds4color.nro` to `/switch/` on the SD card.
@@ -39,5 +40,6 @@ App: `cd ds4color-setup && podman run --rm -v "$PWD":/src:Z -w /src docker.io/de
 ```bash
 git remote add upstream https://github.com/ndeadly/MissionControl.git   # if not already set
 git fetch upstream
-git rebase upstream/master
+git merge upstream/master
+git submodule update --init --recursive   # libnx and Atmosphere-libs change with the firmware
 ```
