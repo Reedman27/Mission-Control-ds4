@@ -11,6 +11,9 @@ alone and adds Dualshock 4 features on top, plus a small homebrew app to control
 > **AI notice:** the additions in this fork were written with AI assistance (Claude, by Anthropic) and have only been
 > partly tested on hardware. Read [AI_NOTICE.md](AI_NOTICE.md) before installing.
 
+> **Untested on a console:** the update for firmware 23.5.0 and 23.6.0 compiles and passes its checks, but has not been
+> run on a real Switch yet. Back up your SD card files first, as described under [Install](#install).
+
 ## What you get
 
 - **Any lightbar colour.** Set one colour for every player, or a different one per player number (1-8), as a hex value.
