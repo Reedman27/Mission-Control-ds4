@@ -8,6 +8,8 @@ conversation with the fork's owner, who directed the design, built it and tested
   `missioncontrol.ini`) were AI-generated. The exact changes are in the commit "DS4: custom lightbar colour, button
   remapping, live ini reload" and can be reviewed with `git show`.
 - **`ds4color-setup/`** (the "DS4 Controller Setup" homebrew app) was AI-generated.
+- **The merge of upstream v0.16.2** (firmware 23.5.0 and 23.6.0) was done with Claude Opus 5.6. It has not been run on a
+  console yet.
 
 Testing so far: the sysmodule and the app compile with devkitPro, and the patched sysmodule boots and works with a
 DualShock 4 on real hardware. The config parser and button-mapping logic were also checked on a PC against stubs of the
